@@ -8,6 +8,7 @@ import CodeEditor from './pages/CodeEditor'
 import SkillTree from './pages/SkillTree'
 import Gallery from './pages/Gallery'
 import WorkDetail from './pages/WorkDetail'
+import PublishWork from './pages/PublishWork'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/code/:taskId" element={<CodeEditor />} />
         <Route path="/skill-tree" element={<SkillTree />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/gallery/publish" element={<PublishWork />} />
         <Route path="/gallery/:workId" element={<WorkDetail />} />
       </Routes>
     </Layout>

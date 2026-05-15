@@ -40,10 +40,13 @@ export default function Gallery() {
           </h1>
           <p className="text-gray-500">发现优秀作品，分享你的创意</p>
         </div>
-        <button className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:shadow-lg transition-all">
+        <Link
+          to="/gallery/publish"
+          className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+        >
           <Plus size={20} />
           <span>发布作品</span>
-        </button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

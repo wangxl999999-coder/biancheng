@@ -72,6 +72,7 @@ interface AppState {
   completeTask: (taskId: string) => void
   likeWork: (workId: string) => void
   unlockSkill: (skillId: string) => void
+  addWork: (work: Omit<Work, 'id'>) => void
 }
 
 const mockCourses: Chapter[] = [
@@ -267,6 +268,17 @@ export const useAppStore = create<AppState>()(
           skills: state.skills.map((skill) =>
             skill.id === skillId ? { ...skill, unlocked: true } : skill
           ),
+        })),
+
+      addWork: (work: Omit<Work, 'id'>) =>
+        set((state) => ({
+          works: [
+            {
+              ...work,
+              id: `w${Date.now()}`,
+            },
+            ...state.works,
+          ],
         })),
     }),
     {

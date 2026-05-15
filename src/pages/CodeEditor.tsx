@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
   Play,
@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 
 export default function CodeEditor() {
   const { taskId } = useParams()
+  const navigate = useNavigate()
   const task = useAppStore((state) => {
     for (const course of state.courses) {
       for (const sub of course.subChapters) {
@@ -171,6 +172,8 @@ export default function CodeEditor() {
           <button
             onClick={() => {
               completeTask(task.id)
+              alert('🎉 恭喜！任务完成！\n\n你太棒了！继续加油学习吧！')
+              navigate('/courses')
             }}
             className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition-colors"
           >
